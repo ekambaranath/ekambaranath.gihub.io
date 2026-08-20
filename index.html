@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ekambaranath Tirunagiri — Agentic AI Engineer | Multi-Agent Systems &amp; GenAI</title>
+
+<meta name="author" content="Ekambaranath Tirunagiri">
+<meta name="description" content="Agentic AI Engineer. Deep expertise in multi-agent LLM systems — orchestration, tool use, MCP, agentic RAG, and production guardrails. Bengaluru, India.">
+<meta name="keywords" content="Ekambaranath Tirunagiri, Agentic AI Engineer, Applied AI Engineer, Multi-Agent Systems, GenAI Engineer, LangGraph, MCP, Model Context Protocol, Agentic RAG, LLM Agents, AI Safety, Guardrails, Bengaluru">
+<link rel="canonical" href="https://ekambaranath.github.io/">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ekambaranath.github.io/">
+<meta property="og:title" content="Ekambaranath Tirunagiri — Agentic AI Engineer">
+<meta property="og:description" content="Deep expertise in multi-agent LLM systems — orchestration, tool use, MCP, agentic RAG, and production guardrails.">
+<meta property="og:image" content="https://ekambaranath.github.io/headshot.jpg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="800">
+<meta property="og:image:alt" content="Ekambaranath Tirunagiri — Agentic AI Engineer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ekambaranath Tirunagiri — Agentic AI Engineer">
+<meta name="twitter:description" content="Deep expertise in multi-agent LLM systems — orchestration, tool use, MCP, agentic RAG, and production guardrails.">
+<meta name="twitter:image" content="https://ekambaranath.github.io/headshot.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Ekambaranath Tirunagiri",
+  "alternateName": "Ekam",
+  "jobTitle": "Agentic AI Engineer",
+  "email": "mailto:ekambaranath23@gmail.com",
+  "url": "https://ekambaranath.github.io/",
+  "address": { "@type": "PostalAddress", "addressLocality": "Bengaluru", "addressCountry": "IN" },
+  "knowsAbout": ["Agentic AI","Multi-Agent Systems","Generative AI","Model Context Protocol","LangGraph","Agentic RAG","AI Safety"],
+  "sameAs": ["https://github.com/ekambaranath","https://linkedin.com/in/ekamtirunagiri"]
+}
+</script>
+
+<style>
+/* ===========================================
+   DESIGN TOKENS
+=========================================== */
+:root{
+  --bg:#F7F9FB;
+  --surface:#FFFFFF;
+  --surface-2:#EEF1F5;
+  --border:rgba(11,31,58,.12);
+
+  --text:#111827;
+  --text-2:#4B5563;
+  --text-3:#6B7280;
+
+  --primary:#0B1F3A;
+  --secondary:#3A506B;
+  --accent:#2FA4A9;
+  --accent-hover:#268A8E;
+  --accent-2:#2FA4A9;
+
+  --glow-teal:rgba(47,164,169,.25);
+
+  --shadow:0 4px 20px rgba(11,31,58,.08);
+  --shadow-lg:0 10px 40px rgba(11,31,58,.12);
+  --radius:16px;
+  --radius-sm:10px;
+
+  --spacing-section:100px;
+  --max-width-text:70ch;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased;
+  padding-top:62px;
+}
+img{max-width:100%;display:block}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--accent-hover)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+[tabindex="-1"]:focus{outline:none}
+
+.container{max-width:1160px;margin:0 auto;padding:0 24px}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--accent);color:#fff;padding:10px 16px;z-index:2000;border-radius:0 0 8px 0}
+.skip-link:focus{left:0}
+
+.row{display:grid;gap:24px}
+.cols-2{grid-template-columns:repeat(2,1fr)}
+.cols-3{grid-template-columns:repeat(3,1fr)}
+.cols-4{grid-template-columns:repeat(4,1fr)}
+.text-center{text-align:center}
+
+@keyframes pulse-glow{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
+@keyframes ring-glow{0%,100%{opacity:.85}50%{opacity:1}}
+
+/* ===========================================
+   NAV
+=========================================== */
+.main-nav{
+  background:rgba(247,249,251,.92);padding:14px 0;position:fixed;top:0;left:0;right:0;width:100%;
+  z-index:1000;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);box-shadow:0 1px 3px rgba(11,31,58,.05);
+}
+.main-nav .container{display:flex;justify-content:space-between;align-items:center}
+.main-nav .brand{color:var(--text);font-weight:800;font-size:1.15rem;letter-spacing:-.02em}
+.main-nav .nav-links{display:flex;gap:6px;align-items:center;flex-wrap:nowrap}
+.main-nav .nav-links a{
+  color:var(--text-2);padding:10px 14px;border-radius:10px;transition:all .2s ease;
+  font-weight:500;white-space:nowrap;font-size:.95rem;
+}
+.main-nav .nav-links a:hover{background:rgba(11,31,58,.06);color:var(--primary)}
+.main-nav .nav-links .btn-contact{
+  color:#fff;padding:10px 20px;background:var(--accent);font-weight:700;box-shadow:0 2px 8px var(--glow-teal);
+}
+.main-nav .nav-links .btn-contact:hover{transform:translateY(-2px);box-shadow:0 4px 16px var(--glow-teal);background:var(--accent-hover);color:#fff}
+.nav-toggle{display:none;background:none;border:1px solid var(--border);border-radius:10px;padding:8px 11px;cursor:pointer;color:var(--text)}
+.nav-overlay{display:none;position:fixed;inset:0;background:rgba(11,31,58,.35);z-index:999}
+.nav-overlay.active{display:block}
+
+/* ===========================================
+   HERO
+=========================================== */
+.hero{background:var(--bg);color:var(--text);padding:100px 0 80px;position:relative;overflow:hidden}
+.hero::before{
+  content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:800px;height:800px;
+  background:radial-gradient(closest-side,rgba(47,164,169,.12),rgba(11,31,58,.08),transparent 70%);
+  filter:blur(60px);pointer-events:none;animation:pulse-glow 8s ease-in-out infinite;
+}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 0%,var(--bg) 100%);pointer-events:none}
+.hero-content{display:flex;align-items:center;gap:56px;position:relative;z-index:2}
+.hero-photo{flex-shrink:0}
+.photo-frame{position:relative;width:150px;height:150px}
+.photo-ring{position:absolute;inset:-3px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--primary));animation:ring-glow 4s ease-in-out infinite}
+.photo-frame img,.photo-fallback{
+  width:150px;height:150px;border-radius:50%;object-fit:cover;
+  border:4px solid var(--bg);position:relative;z-index:1;
+}
+.photo-fallback{
+  display:flex;align-items:center;justify-content:center;background:var(--surface-2);
+  font-weight:800;font-size:2.6rem;color:var(--primary);letter-spacing:-.02em;
+}
+.hero-text{text-align:left;max-width:760px}
+.hero h1{font-size:3.5rem;font-weight:800;margin:0 0 12px;line-height:1.1;color:var(--text);letter-spacing:-.03em}
+.hero .role{margin:0 0 12px;font-size:1.15rem;color:var(--text);font-weight:600}
+.hero .disciplines{margin:0 0 12px;font-size:1rem;color:var(--text-2)}
+.hero .tagline{
+  font-size:1.2rem;color:var(--text-2);margin:0 0 24px;
+  background:linear-gradient(90deg,var(--text-2),var(--accent-2));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero .provenance{margin:0 0 20px;font-size:.95rem;color:var(--text-3)}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn-custom{
+  background:var(--surface);color:var(--text);padding:14px 28px;border-radius:var(--radius);
+  border:1px solid var(--border);font-weight:600;font-size:.95rem;display:inline-flex;align-items:center;
+  transition:all .25s cubic-bezier(.4,0,.2,1);
+}
+.btn-custom:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg),0 0 20px var(--glow-teal);background:var(--surface-2);color:var(--text);border-color:transparent}
+.btn-primary-custom{
+  background:var(--accent);color:#fff;padding:14px 28px;border-radius:var(--radius);
+  border:1px solid transparent;font-weight:700;font-size:.95rem;display:inline-flex;align-items:center;
+  transition:all .25s cubic-bezier(.4,0,.2,1);box-shadow:0 4px 15px var(--glow-teal);
+}
+.btn-primary-custom:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg),0 8px 25px var(--glow-teal);background:var(--accent-hover);color:#fff}
+
+/* ===========================================
+   SECTIONS
+=========================================== */
+.section{padding:60px 0 80px;scroll-margin-top:80px}
+.section-label{
+  letter-spacing:.12em;text-transform:uppercase;font-size:.75rem;color:var(--accent);
+  margin-bottom:.75rem;font-weight:700;display:inline-block;
+}
+.section h2{font-size:2rem;margin:0 0 28px;color:var(--text);font-weight:700;letter-spacing:-.02em}
+.section-intro{color:var(--text-2);max-width:var(--max-width-text);margin:-14px 0 28px;font-size:1.02rem}
+
+/* stats */
+.stats-number{font-size:3.25rem;font-weight:800;color:var(--accent);position:relative;display:inline-block;line-height:1}
+.stats-number::after{
+  content:'';position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);
+  width:40px;height:3px;background:var(--accent);border-radius:2px;opacity:.6;
+}
+.stats-caption{color:var(--text-2);margin-top:16px;font-weight:500}
+.stats-sub{color:var(--text-3);font-size:.85rem;margin-top:4px}
+.stat-link{color:inherit}
+.stat-link:hover{color:inherit}
+.stat-link:hover .stats-number{color:var(--accent-hover)}
+
+/* cards */
+.card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  transition:all .25s cubic-bezier(.4,0,.2,1);height:100%;position:relative;
+}
+.card::before{
+  content:'';position:absolute;top:-1px;left:-1px;right:-1px;bottom:-1px;border-radius:var(--radius);
+  background:linear-gradient(135deg,var(--accent),var(--primary));opacity:0;z-index:-1;transition:opacity .25s ease;
+}
+.card:hover{transform:translateY(-4px);background:var(--surface-2);border-color:transparent;box-shadow:var(--shadow-lg),0 0 20px var(--glow-teal)}
+.card:hover::before{opacity:.15}
+.card-body{padding:20px}
+.card-title{color:var(--text);font-weight:700;font-size:1.05rem;margin:0 0 8px}
+.card-subtitle{color:var(--accent);font-weight:600;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;margin:0 0 8px}
+.card-text{color:var(--text-2);font-size:.92rem;margin:0;line-height:1.55}
+
+/* ===========================================
+   PORTFOLIO
+=========================================== */
+.portfolio-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:28px}
+.filter-btn{
+  background:var(--surface);border:1px solid var(--border);color:var(--text-2);
+  padding:10px 18px;border-radius:var(--radius-sm);font-size:.9rem;font-weight:600;
+  cursor:pointer;transition:all .25s cubic-bezier(.4,0,.2,1);position:relative;font-family:inherit;
+}
+.filter-btn:hover{background:var(--surface-2);color:var(--text);transform:translateY(-2px);border-color:transparent;box-shadow:var(--shadow),0 0 15px var(--glow-teal)}
+.filter-btn.active{background:var(--accent);color:#fff;border-color:transparent;transform:translateY(-2px);box-shadow:var(--shadow),0 4px 15px var(--glow-teal)}
+
+.portfolio-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.portfolio-item{transition:opacity .3s ease,transform .3s ease}
+.portfolio-item.hidden{display:none!important}
+.portfolio-item.collapsed{display:none!important}
+
+.proj-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.proj-kind{
+  font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);
+  background:rgba(47,164,169,.10);padding:4px 10px;border-radius:999px;
+}
+.proj-kind.wip{color:#A15C12;background:rgba(161,92,18,.10)}
+.proj-year{font-size:.78rem;color:var(--text-3);font-weight:500}
+.proj-line{margin:0 0 10px;font-size:.92rem;color:var(--text-2);line-height:1.55}
+.proj-line:last-of-type{margin-bottom:0}
+.proj-line b{color:var(--text);font-weight:700}
+.k{font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3);margin-right:6px}
+.k-res{color:var(--accent)}
+.k-next{color:#A15C12}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{
+  font-size:.72rem;font-weight:600;color:var(--text-3);background:var(--bg);
+  border:1px solid var(--border);padding:4px 9px;border-radius:999px;white-space:nowrap;
+}
+.proj-foot{
+  border-top:1px solid var(--border);padding:12px 20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;
+  font-size:.78rem;font-weight:600;letter-spacing:.03em;
+}
+.proj-foot a{color:var(--accent)}
+.proj-foot span{color:var(--text-3)}
+.show-more-container{text-align:center;margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.show-more-btn{
+  padding:14px 32px;font-size:.95rem;font-weight:600;border-radius:var(--radius);cursor:pointer;
+  transition:all .25s cubic-bezier(.4,0,.2,1);border:1px solid var(--border);background:var(--surface);
+  color:var(--text);font-family:inherit;
+}
+.show-more-btn:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg),0 0 20px var(--glow-teal);background:var(--surface-2);border-color:transparent}
+
+/* ===========================================
+   APPROACH
+=========================================== */
+.approach-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.approach-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:28px 24px;position:relative;transition:all .25s cubic-bezier(.4,0,.2,1);
+}
+.approach-card::before{
+  content:'';position:absolute;top:-1px;left:-1px;right:-1px;bottom:-1px;border-radius:var(--radius);
+  background:linear-gradient(135deg,var(--accent),var(--primary));opacity:0;z-index:-1;transition:opacity .25s ease;
+}
+.approach-card:hover{background:var(--surface-2);border-color:transparent;transform:translateY(-4px);box-shadow:var(--shadow-lg),0 0 20px var(--glow-teal)}
+.approach-card:hover::before{opacity:.15}
+.approach-icon{
+  width:44px;height:44px;border-radius:12px;
+  background:linear-gradient(135deg,rgba(47,164,169,.12),rgba(11,31,58,.08));
+  display:flex;align-items:center;justify-content:center;margin-bottom:16px;color:var(--accent);
+}
+.approach-card h3{font-size:1.05rem;font-weight:700;color:var(--text);margin:0 0 8px}
+.approach-card p{font-size:.9rem;color:var(--text-2);margin:0;line-height:1.5}
+
+/* ===========================================
+   TECH STACK
+=========================================== */
+.tech-skill-category{
+  margin-bottom:.75rem;border:1px solid var(--border);border-radius:8px;overflow:hidden;
+  transition:all .2s ease;max-width:760px;background:var(--surface);
+}
+.tech-skill-category:hover{border-color:var(--accent);box-shadow:0 2px 8px rgba(11,31,58,.08)}
+.tech-skill-header{
+  padding:.75rem 1rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;
+  background:var(--surface);user-select:none;transition:background-color .2s ease;width:100%;
+  border:none;font-family:inherit;text-align:left;
+}
+.tech-skill-header:hover{background:var(--surface-2)}
+.tech-skill-header strong{font-weight:600;color:var(--text);font-size:.95rem}
+.tech-skill-toggle{font-size:1.2rem;color:var(--accent);transition:transform .3s ease;line-height:1}
+.tech-skill-toggle.expanded{transform:rotate(180deg)}
+.tech-skill-content{
+  max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease;
+  padding:0 1rem;background:var(--bg);
+}
+.tech-skill-content.expanded{max-height:400px;padding:.75rem 1rem}
+.tech-skill-content p{margin:0;line-height:1.6;font-size:.9rem;color:var(--text-2)}
+
+/* ===========================================
+   FAQ
+=========================================== */
+.faq-list{max-width:760px}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-item:last-child{border-bottom:none}
+.faq-question{
+  width:100%;background:none;border:none;padding:20px 40px 20px 0;text-align:left;cursor:pointer;
+  color:var(--text);font-weight:600;font-size:1rem;line-height:1.4;position:relative;
+  transition:color .2s ease;font-family:inherit;
+}
+.faq-question:hover{color:var(--accent)}
+.faq-question::after{
+  content:'+';position:absolute;right:0;top:50%;transform:translateY(-50%);
+  font-size:1.5rem;font-weight:400;color:var(--text-3);transition:color .2s ease;
+}
+.faq-item.open .faq-question::after{content:'\2212';color:var(--accent)}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease}
+.faq-item.open .faq-answer{max-height:500px;padding-bottom:20px}
+.faq-answer p{color:var(--text-2);margin:0;font-size:.95rem;max-width:var(--max-width-text)}
+
+/* ===========================================
+   CONTACT / FOOTER
+=========================================== */
+.contact-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;
+  transition:all .25s cubic-bezier(.4,0,.2,1);
+}
+.contact-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg),0 0 20px var(--glow-teal);border-color:transparent;background:var(--surface-2)}
+.contact-label{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);font-weight:700;display:block;margin-bottom:8px}
+.contact-card a{font-weight:600;word-break:break-word}
+footer{border-top:1px solid var(--border);padding:28px 0 44px;background:var(--surface)}
+.foot-in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.foot-in p{margin:0;font-size:.85rem;color:var(--text-3)}
+
+/* ===========================================
+   RESPONSIVE
+=========================================== */
+@media (max-width:992px){
+  .cols-4{grid-template-columns:repeat(2,1fr)}
+  .cols-3{grid-template-columns:repeat(2,1fr)}
+  .approach-grid{grid-template-columns:repeat(2,1fr)}
+  .portfolio-grid{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  .nav-toggle{display:block}
+  .main-nav .nav-links{
+    position:fixed;top:0;right:-100%;width:min(300px,85vw);height:100vh;background:var(--surface);
+    flex-direction:column;align-items:stretch;padding:80px 16px 32px;gap:4px;transition:right .3s ease;
+    border-left:1px solid var(--border);box-shadow:-10px 0 40px rgba(11,31,58,.18);overflow-y:auto;
+  }
+  .main-nav .nav-links.active{right:0}
+  .main-nav .nav-links a{padding:14px 12px;border-radius:var(--radius-sm)}
+  .main-nav .nav-links .btn-contact{margin-top:12px;text-align:center;justify-content:center}
+  .hero{padding:64px 0 56px}
+  .hero h1{font-size:2.5rem}
+  .hero-content{flex-direction:column;text-align:center;gap:32px}
+  .hero-text{text-align:center}
+  .hero-buttons{justify-content:center}
+  .section{padding:40px 0 60px}
+  .cols-2{grid-template-columns:1fr}
+}
+@media (max-width:576px){
+  .cols-4,.cols-3{grid-template-columns:1fr}
+  .approach-grid{grid-template-columns:1fr;gap:16px}
+  .approach-card{padding:24px 20px}
+  .hero h1{font-size:2.1rem}
+  .stats-number{font-size:2.75rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<a href="#expertise" class="skip-link">Skip to main content</a>
+
+<!-- ============ NAV ============ -->
+<nav class="main-nav">
+  <div class="container">
+    <a href="#" class="brand">Ekambaranath Tirunagiri</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1h18M1 7h18M1 13h18"/></svg>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="#expertise">Expertise</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#approach">Approach</a>
+      <a href="#stack">Stack</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact" class="btn-contact">Contact</a>
+    </div>
+  </div>
+</nav>
+<div class="nav-overlay" id="navOverlay"></div>
+
+<!-- ============ HERO ============ -->
+<div class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-photo">
+        <div class="photo-frame">
+          <div class="photo-ring"></div>
+          <div class="photo-fallback" id="photoFallback">ET</div>
+        </div>
+      </div>
+      <div class="hero-text">
+        <h1>Ekambaranath Tirunagiri</h1>
+        <p class="role">Agentic AI Engineer</p>
+        <p class="disciplines">Multi-Agent Systems &bull; Agentic RAG &bull; Tool Use &amp; MCP &bull; Production Guardrails</p>
+        <p class="tagline">I design and build multi-agent LLM systems &mdash; and the runtime guardrails that keep them dependable once real users and untrusted content arrive.</p>
+        <p class="provenance">Deep expertise across the agent stack: self-hosted inference and model adaptation underneath, the agent loop and tool layer in the middle, least-privilege runtime control on top. <a href="#portfolio">See work &rarr;</a></p>
+        <div class="hero-buttons">
+          <a href="#portfolio" class="btn-primary-custom">View Work</a>
+          <a href="https://github.com/ekambaranath" class="btn-custom">GitHub</a>
+          <a href="https://linkedin.com/in/ekamtirunagiri" class="btn-custom">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ BY THE NUMBERS ============ -->
+<div class="container section" id="numbers">
+  <div class="section-label">Track Record</div>
+  <h2>By the Numbers</h2>
+  <div class="row cols-4">
+    <div class="text-center">
+      <a href="#portfolio" class="stat-link">
+        <div class="stats-number">7</div>
+        <p class="stats-caption">Agent &amp; GenAI Systems</p>
+        <p class="stats-sub">Built end to end</p>
+      </a>
+    </div>
+    <div class="text-center">
+      <a href="https://github.com/ekambaranath/emergentSocietySimulator" class="stat-link">
+      <div class="stats-number">200</div>
+      <p class="stats-caption">Concurrent LLM Agents</p>
+      <p class="stats-sub">In one live simulation</p>
+      </a>
+    </div>
+    <div class="text-center">
+      <div class="stats-number">5</div>
+      <p class="stats-caption">Layer Control Plane</p>
+      <p class="stats-sub">Governing agent tool access</p>
+    </div>
+    <div class="text-center">
+      <a href="https://github.com/ekambaranath/Concord" class="stat-link">
+      <div class="stats-number">190</div>
+      <p class="stats-caption">Tests, Reliability Layer</p>
+      <p class="stats-sub">Across 27 files</p>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<div class="container section" id="about">
+  <div class="section-label">Background</div>
+  <h2>About</h2>
+  <div style="max-width:var(--max-width-text)">
+    <p style="color:var(--text-2);margin-top:0">I&rsquo;m an Agentic AI Engineer with deep expertise in multi-agent LLM systems &mdash; orchestration, tool use and MCP, agentic RAG, and the runtime guardrails that hold once untrusted content enters the loop.</p>
+    <p style="color:var(--text-2)">My work covers the full agent stack: self-hosted inference and model adaptation at the base, the agent loop and tool layer in the middle, and least-privilege runtime control on top. Shipped systems include a five-agent healthcare workflow, a session-stateful prompt-injection gateway, self-correcting RAG, and a 200-agent population simulator.</p>
+    <p style="color:var(--text-2);margin-bottom:0">The opinion I hold most strongly: <strong style="color:var(--text)">most things built as agents should have been workflows.</strong> Agency costs latency, tokens, and blast radius. Knowing exactly where that line sits is most of the job.</p>
+  </div>
+</div>
+
+<!-- ============ EXPERTISE ============ -->
+<div class="container section" id="expertise">
+  <div class="section-label">What I Do</div>
+  <h2>Areas of Expertise</h2>
+  <div class="row cols-3">
+    <div class="card"><div class="card-body">
+      <h3 class="card-title">Multi-Agent Orchestration</h3>
+      <p class="card-text">Cyclic graphs, orchestrator-worker and hierarchical topologies, sub-agents for context isolation, step budgets and circuit breakers.</p>
+    </div></div>
+    <div class="card"><div class="card-body">
+      <h3 class="card-title">Tool Use, Function Calling &amp; MCP</h3>
+      <p class="card-text">Tool schemas designed as a prompt surface, atomic and idempotent boundaries, parallel calls, and error recovery handed back to the model.</p>
+    </div></div>
+    <div class="card"><div class="card-body">
+      <h3 class="card-title">GenAI Application Engineering</h3>
+      <p class="card-text">Structured and JSON-constrained output, trust hierarchy across system and user turns, streaming, context budgeting, prompt caching, model routing.</p>
+    </div></div>
+    <div class="card"><div class="card-body">
+      <h3 class="card-title">Agentic RAG &amp; Retrieval</h3>
+      <p class="card-text">Chunking strategy, hybrid dense plus BM25, reranking, query rewriting, and self-correcting retrieval loops &mdash; with the failure modes named.</p>
+    </div></div>
+    <div class="card"><div class="card-body">
+      <h3 class="card-title">Safety, Guardrails &amp; Governance</h3>
+      <p class="card-text">Prompt-injection defence, lethal-trifecta detection, least privilege on tool access, policy as reviewable config, OWASP LLM Top 10 and NIST AI RMF mapping.</p>
+    </div></div>
+    <div class="card"><div class="card-body">
+      <h3 class="card-title">Model Adaptation &amp; Self-Hosted Inference</h3>
+      <p class="card-text">LoRA and QLoRA on constrained hardware, 4-bit quantisation, and running open-weight models locally when data cannot leave the host.</p>
+    </div></div>
+  </div>
+</div>
+
+<!-- ============ PORTFOLIO ============ -->
+<div class="container section" id="portfolio">
+  <div class="section-label">Work &amp; Writing</div>
+  <h2>Portfolio</h2>
+  <p class="section-intro">Each entry states what I built, why the design holds up, and where it goes next. Systems span multi-agent orchestration, agentic RAG, runtime safety, and model adaptation.</p>
+
+  <div class="portfolio-filters" role="group" aria-label="Filter portfolio">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="agents">Agent Systems</button>
+    <button class="filter-btn" data-filter="genai">GenAI &amp; RAG</button>
+    <button class="filter-btn" data-filter="safety">Safety &amp; Governance</button>
+    <button class="filter-btn" data-filter="protocol">Protocols &amp; Tooling</button>
+    <button class="filter-btn" data-filter="model">Model Adaptation</button>
+  </div>
+
+  <div class="portfolio-grid" id="portfolioGrid">
+
+    <article class="portfolio-item card" data-cat="agents genai">
+      <div class="card-body">
+        <div class="proj-meta"><span class="proj-kind">Agent Systems</span><span class="proj-year">2025</span></div>
+        <h3 class="card-title">Prior Authorization Agent</h3>
+        <p class="proj-line"><span class="k">Built</span>Five specialist agents &mdash; eligibility, clinical criteria, documentation, policy, adjudication &mdash; coordinating over shared case state. FastAPI and React, IBM Granite served locally through Ollama so patient data never leaves the host.</p>
+        <p class="proj-line"><span class="k k-res">Why it holds</span>Specialisation is earned: each agent works a different policy surface with a different tool set, the only condition under which multi-agent beats one well-prompted agent.</p>
+        <p class="proj-line"><span class="k k-next">Next</span>Add an adjudicated case set so agreement with human reviewers is measured, not asserted.</p>
+        <div class="chips"><span class="chip">Multi-agent</span><span class="chip">Shared state</span><span class="chip">IBM Granite</span><span class="chip">Ollama</span><span class="chip">FastAPI</span></div>
+      </div>
+      <div class="proj-foot"><a href="https://github.com/ekambaranath/prior-auth">View source &rarr;</a><span>5 specialist agents</span></div>
+    </article>
+
+    <article class="portfolio-item card" data-cat="safety agents">
+      <div class="card-body">
+        <div class="proj-meta"><span class="proj-kind">Safety &amp; Governance</span><span class="proj-year">2025</span></div>
+        <h3 class="card-title">Agentic Governance Gateway</h3>
+        <p class="proj-line"><span class="k">Built</span>A five-layer runtime control plane between an agent and its tools. Core is a session-stateful lethal-trifecta detector: it tracks whether private data, untrusted content, and an exfiltration channel co-occur <em>across a session</em>.</p>
+        <p class="proj-line"><span class="k k-res">Why it holds</span>Per-request filtering misses the attack entirely, because each step looks benign alone. Delegation policy sits in YAML, so agent permissions are reviewable config. Mapped to OWASP LLM01, NIST AI RMF, EU AI Act.</p>
+        <p class="proj-line"><span class="k k-next">Next</span>A red-team payload suite with a published catch rate, so the detector carries a number rather than a design argument.</p>
+        <div class="chips"><span class="chip">Prompt injection</span><span class="chip">Lethal trifecta</span><span class="chip">Least privilege</span><span class="chip">Policy-as-config</span></div>
+      </div>
+      <div class="proj-foot"><span>Private repo &mdash; walkthrough on request</span><span>5-layer control plane</span></div>
+    </article>
+
+    <article class="portfolio-item card" data-cat="genai agents">
+      <div class="card-body">
+        <div class="proj-meta"><span class="proj-kind">GenAI &amp; RAG</span><span class="proj-year">2025</span></div>
+        <h3 class="card-title">Self-Healing RAG</h3>
+        <p class="proj-line"><span class="k">Built</span>Agentic RAG as a seven-node cyclic LangGraph: dual critics &mdash; retrieval relevance and hallucination &mdash; feeding a query rewriter that re-runs retrieval whenever either rejects the draft. ChromaDB with all-MiniLM-L6-v2.</p>
+        <p class="proj-line"><span class="k k-res">Why it holds</span>The graph loops instead of shipping a bad answer, and the rewrite path is observable per query &mdash; the difference between agentic RAG and a retrieval call with extra steps.</p>
+        <p class="proj-line"><span class="k k-next">Next</span>Swap the dense-only retriever for hybrid BM25 plus reranking, and add a bounded rewrite budget so the loop is cost-predictable under load.</p>
+        <div class="chips"><span class="chip">LangGraph</span><span class="chip">Cyclic graph</span><span class="chip">Dual critics</span><span class="chip">Query rewriting</span><span class="chip">ChromaDB</span></div>
+      </div>
+      <div class="proj-foot"><a href="https://github.com/ekambaranath/selfHealingRAG">View source &rarr;</a><span>7 nodes / 2 critics</span></div>
+    </article>
+
+    <article class="portfolio-item card" data-cat="agents safety">
+      <div class="card-body">
+        <div class="proj-meta"><span class="proj-kind">Agent Systems</span><span class="proj-year">2025</span></div>
+        <h3 class="card-title">Emergent Society Simulator</h3>
+        <p class="proj-line"><span class="k">Built</span>50 to 200 heterogeneous LLM agents, each carrying explicit value parameters &mdash; cooperation, deception, risk appetite, time horizon, collectivism &mdash; over an asyncio FastAPI backend streamed live to a React/WebSocket front end.</p>
+        <p class="proj-line"><span class="k k-res">Why it holds</span>A testbed for questions that only appear at population scale: whether well-behaved agents stay that way in a crowd, and where cooperation collapses. Running hundreds concurrently forces every concurrency and cost decision to be deliberate.</p>
+        <p class="proj-line"><span class="k k-next">Next</span>Pre-register the collapse hypothesis and run enough seeds to report it with an interval rather than an anecdote.</p>
+        <div class="chips"><span class="chip">Multi-agent</span><span class="chip">asyncio</span><span class="chip">WebSockets</span><span class="chip">Emergent behaviour</span></div>
+      </div>
+      <div class="proj-foot"><a href="https://github.com/ekambaranath/emergentSocietySimulator">View source &rarr;</a><span>50&ndash;200 agents</span></div>
+    </article>
+
+    <article class="portfolio-item card" data-cat="protocol agents">
+      <div class="card-body">
+        <div class="proj-meta"><span class="proj-kind wip">In Progress</span><span class="proj-year">2026</span></div>
+        <h3 class="card-title">MCP Server &mdash; Typed Tools Over a Real Data Source</h3>
+        <p class="proj-line"><span class="k">Building</span>A Model Context Protocol server with a non-trivial tool surface: strict schemas, scoped credentials, pagination that survives a small context window, and errors written to be actionable by the model rather than a log reader.</p>
+        <p class="proj-line"><span class="k k-res">Why</span>MCP is becoming the default interoperability layer between agents and the systems they act on. Building a server, rather than only consuming one, is where the design pressure lives.</p>
+        <p class="proj-line"><span class="k k-next">Status</span>Under construction, shipping with a write-up on the tool-design trade-offs.</p>
+        <div class="chips"><span class="chip">MCP</span><span class="chip">Tool design</span><span class="chip">Typed schemas</span><span class="chip">Scoped auth</span></div>
+      </div>
+      <div class="proj-foot"><span>In progress &mdash; 2026</span></div>
+    </article>
+
+    <article class="portfolio-item card" data-cat="protocol agents">
+      <div class="card-body">
+        <div class="proj-meta"><span class="proj-kind wip">In Progress</span><span class="proj-year">2026</span></div>
+        <h3 class="card-title">Reusable Agent Skill &mdash; Packaged Capability</h3>
+        <p class="proj-line"><span class="k">Building</span>A self-contained agent skill: procedural knowledge, tools, and worked examples bundled so an agent acquires a capability without that capability living in its system prompt forever.</p>
+        <p class="proj-line"><span class="k k-res">Why</span>The alternative is a god-prompt that grows until it degrades. Packaging capability separately is how agents get broader without every task paying the context cost of every other task.</p>
+        <p class="proj-line"><span class="k k-next">Status</span>Under construction, with a write-up on where skill boundaries should fall.</p>
+        <div class="chips"><span class="chip">Skill libraries</span><span class="chip">Context engineering</span><span class="chip">Procedural memory</span></div>
+      </div>
+      <div class="proj-foot"><span>In progress &mdash; 2026</span></div>
+    </article>
+
+    <article class="portfolio-item card" data-cat="agents genai">
+      <div class="card-body">
+        <div class="proj-meta"><span class="proj-kind">Agent Systems</span><span class="proj-year">2026</span></div>
+        <h3 class="card-title">Concord &mdash; Agent Reliability Layer</h3>
+        <p class="proj-line"><span class="k">Built</span>A three-layer architecture &mdash; judge, reliability, agent &mdash; for the situation every serious agent system reaches: one agent grading another&rsquo;s output, and someone has to say how far that signal can be trusted before it routes, retries, or escalates.</p>
+        <p class="proj-line"><span class="k k-res">Why it holds</span>It treats a model-as-critic as an unreliable rater to be characterised rather than believed. Reproduces three published agreement statistics exactly, and caught a published pipeline applying an unweighted measure to ordinal ratings. 190 tests across 27 files.</p>
+        <p class="proj-line"><span class="k k-next">Next</span>Wire it into a live agent trace stream so reliability is computed as the agent runs, not in batch afterwards.</p>
+        <div class="chips"><span class="chip">Critic agents</span><span class="chip">Trajectory scoring</span><span class="chip">Inter-rater agreement</span></div>
+      </div>
+      <div class="proj-foot"><a href="https://github.com/ekambaranath/Concord">View source &rarr;</a><span>190 tests / 27 files</span></div>
+    </article>
+
+    <article class="portfolio-item card" data-cat="genai safety">
+      <div class="card-body">
+        <div class="proj-meta"><span class="proj-kind">GenAI &amp; RAG</span><span class="proj-year">2026</span></div>
+        <h3 class="card-title">grounded-answer-eval</h3>
+        <p class="proj-line"><span class="k">Built</span>A grounded question-answering harness with permission-scoped abstention &mdash; the system declines when an answer sits outside what the <em>asking user</em> is cleared to see, not merely outside the corpus.</p>
+        <p class="proj-line"><span class="k k-res">Why it holds</span>Abstention is the behaviour enterprise deployments need and demos never show. A 16-case set built around deliberate traps, with 100% correct abstention on those traps in mock mode.</p>
+        <p class="proj-line"><span class="k k-next">Next</span>Grow the case set past 100 and measure agreement with human judgement on the rubric.</p>
+        <div class="chips"><span class="chip">Abstention</span><span class="chip">Access-scoped retrieval</span><span class="chip">BM25</span><span class="chip">Grounding</span></div>
+      </div>
+      <div class="proj-foot"><span>Private repo &mdash; walkthrough on request</span><span>16-case trap set</span></div>
+    </article>
+
+    <article class="portfolio-item card" data-cat="model genai">
+      <div class="card-body">
+        <div class="proj-meta"><span class="proj-kind">Model Adaptation</span><span class="proj-year">2025</span></div>
+        <h3 class="card-title">LoRA Fine-Tune &mdash; LexGLUE / EurLex</h3>
+        <p class="proj-line"><span class="k">Built</span>LLaMA 3.2-1B adapted with LoRA at r=16, &alpha;=32, targeting q_proj and v_proj under 4-bit NF4 quantisation &mdash; trained end to end on a single T4, which forced every memory decision to be deliberate.</p>
+        <p class="proj-line"><span class="k k-res">Result</span>ROUGE-1 0.475, ROUGE-2 0.226, ROUGE-L 0.322, BERTScore-F1 0.876 on held-out EurLex documents. More usefully, a worked answer to when adapting weights beats engineering the prompt.</p>
+        <p class="proj-line"><span class="k k-next">Next</span>Ablate the target-module choice; q_proj/v_proj was convention, not a measured decision on this dataset.</p>
+        <div class="chips"><span class="chip">LoRA / PEFT</span><span class="chip">QLoRA NF4</span><span class="chip">LLaMA 3.2</span><span class="chip">ROUGE / BERTScore</span></div>
+      </div>
+      <div class="proj-foot"><a href="https://github.com/ekambaranath/Finetuning_Llama3_legal">View source &rarr;</a><span>BERTScore-F1 0.876</span></div>
+    </article>
+
+  </div>
+
+  <div class="show-more-container">
+    <button class="show-more-btn" id="showMoreBtn">Show More</button>
+  </div>
+</div>
+
+<!-- ============ APPROACH ============ -->
+<div class="container section" id="approach">
+  <div class="section-label">How I Work</div>
+  <h2>From Problem to Production</h2>
+  <p class="section-intro">Four decisions, in order. The order is the point &mdash; most agent projects take them backwards and meet the failure modes in production.</p>
+  <div class="approach-grid">
+    <div class="approach-card">
+      <div class="approach-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+      </div>
+      <h3>Agent or Workflow?</h3>
+      <p>If the sequence is knowable in advance it&rsquo;s a workflow &mdash; cheaper, faster, debuggable. Agency is for tasks whose shape only appears at runtime.</p>
+    </div>
+    <div class="approach-card">
+      <div class="approach-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      </div>
+      <h3>Design the Loop and Tools</h3>
+      <p>What the agent perceives, what it may call, what counts as done. Tool schemas are a prompt surface &mdash; naming and error text shape behaviour more than instructions do.</p>
+    </div>
+    <div class="approach-card">
+      <div class="approach-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3>Constrain the Blast Radius</h3>
+      <p>Least-privilege tool access, trust boundaries between what the agent read and what it can send, step budgets, and a human escalation path.</p>
+    </div>
+    <div class="approach-card">
+      <div class="approach-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>
+      </div>
+      <h3>Instrument for Failure</h3>
+      <p>Traces at the step level, not just the final output. When an agent goes wrong the question is <em>which turn</em> &mdash; and a system that can&rsquo;t answer gets fixed by guesswork.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TECH STACK ============ -->
+<div class="container section" id="stack">
+  <div class="section-label">Technical Skills</div>
+  <h2>Technology Stack</h2>
+  <p class="section-intro">Click to expand each category.</p>
+
+  <div class="tech-skill-category">
+    <button class="tech-skill-header" aria-expanded="true"><strong>Agent Frameworks &amp; Patterns</strong><span class="tech-skill-toggle expanded">&#9662;</span></button>
+    <div class="tech-skill-content expanded"><p>LangGraph &bull; LangChain &bull; ReAct &bull; Plan-and-Execute &bull; Reflection &bull; Orchestrator-Worker &bull; Sub-agents &bull; Step budgets</p></div>
+  </div>
+  <div class="tech-skill-category">
+    <button class="tech-skill-header" aria-expanded="false"><strong>Tool Use &amp; Protocols</strong><span class="tech-skill-toggle">&#9662;</span></button>
+    <div class="tech-skill-content"><p>MCP &bull; Function calling &bull; Typed tool schemas &bull; Parallel tool calls &bull; Idempotent tools &bull; Scoped credentials</p></div>
+  </div>
+  <div class="tech-skill-category">
+    <button class="tech-skill-header" aria-expanded="false"><strong>Models &amp; Inference</strong><span class="tech-skill-toggle">&#9662;</span></button>
+    <div class="tech-skill-content"><p>Claude &bull; OpenAI &bull; LLaMA &bull; IBM Granite &bull; Ollama &bull; Structured output &bull; Streaming &bull; Context budgeting &bull; Model routing</p></div>
+  </div>
+  <div class="tech-skill-category">
+    <button class="tech-skill-header" aria-expanded="false"><strong>Retrieval &amp; RAG</strong><span class="tech-skill-toggle">&#9662;</span></button>
+    <div class="tech-skill-content"><p>ChromaDB &bull; FAISS &bull; BM25 / hybrid &bull; sentence-transformers &bull; Reranking &bull; Query rewriting &bull; Agentic RAG</p></div>
+  </div>
+  <div class="tech-skill-category">
+    <button class="tech-skill-header" aria-expanded="false"><strong>Safety &amp; Guardrails</strong><span class="tech-skill-toggle">&#9662;</span></button>
+    <div class="tech-skill-content"><p>Prompt-injection defence &bull; Lethal trifecta &bull; Trust boundaries &bull; Least privilege &bull; OWASP LLM Top 10 &bull; NIST AI RMF &bull; EU AI Act</p></div>
+  </div>
+  <div class="tech-skill-category">
+    <button class="tech-skill-header" aria-expanded="false"><strong>Engineering</strong><span class="tech-skill-toggle">&#9662;</span></button>
+    <div class="tech-skill-content"><p>Python &bull; FastAPI &bull; asyncio &bull; PyTorch &bull; LoRA / QLoRA &bull; Docker &bull; React &bull; SQL &bull; Tracing &amp; observability</p></div>
+  </div>
+</div>
+
+<!-- ============ FAQ ============ -->
+<div class="container section" id="faq">
+  <div class="section-label">Common Questions</div>
+  <h2>FAQ</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-question">Should everything be an agent?</button>
+      <div class="faq-answer"><p>No, and it&rsquo;s the opinion I&rsquo;d defend hardest. A deterministic workflow with a model at two or three steps is cheaper, faster, and far easier to debug than an autonomous loop &mdash; and it&rsquo;s the correct answer more often than the field admits. I reach for agency when the sequence genuinely can&rsquo;t be known in advance, and I say so when it can.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">When is multi-agent actually justified?</button>
+      <div class="faq-answer"><p>When sub-tasks need genuinely different context, tools, or permissions. That&rsquo;s the whole test. Splitting one agent into five because it feels sophisticated buys coordination failures and multiplied token cost for nothing.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">Why so much attention on guardrails?</button>
+      <div class="faq-answer"><p>An agent is software that reads untrusted text and then takes actions with your credentials. Prompt injection isn&rsquo;t an edge case, it&rsquo;s the default threat model &mdash; and it turns dangerous when private data, untrusted content, and an outbound channel meet in one session. Designing for that is ordinary engineering, not compliance.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">Do you only work with LLMs?</button>
+      <div class="faq-answer"><p>No. They&rsquo;re a tool. Plenty of problems are better served by classical ML, a retrieval index, or plain deterministic code &mdash; and part of the job is recognising which one is in front of you before reaching for a model.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">How do you choose between prompting and fine-tuning?</button>
+      <div class="faq-answer"><p>Prompting first, almost always &mdash; it&rsquo;s reversible, costs nothing to iterate, and most gaps turn out to be retrieval or context problems wearing a disguise. Fine-tuning earns its place when you need a consistent output format or a domain register that instructions keep drifting away from, and when you have enough clean examples to justify it. The LexGLUE adapter was that case; plenty of others weren&rsquo;t.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question">What kind of role are you looking for?</button>
+      <div class="faq-answer"><p>Senior or applied AI engineering where the work is getting agent systems into production and keeping them dependable there. Based in Bengaluru, open to remote and to relocation.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ BEYOND WORK ============ -->
+<div class="container section" id="beyond">
+  <div class="section-label">Personal</div>
+  <h2>Beyond Work</h2>
+  <div class="row cols-2">
+    <div class="card"><div class="card-body">
+      <p class="card-subtitle">Ongoing</p>
+      <h3 class="card-title">Game Theory &amp; Multi-Agent Behaviour</h3>
+      <p class="card-text">Stanford&rsquo;s game theory course led directly to the Emergent Society Simulator. Cooperation thresholds, defection incentives, and equilibria in populations behave the same way whether the agents are people or models &mdash; which is what makes multi-agent design interesting and slightly alarming.</p>
+    </div></div>
+    <div class="card"><div class="card-body">
+      <p class="card-subtitle">Ongoing</p>
+      <h3 class="card-title">Teaching the Agent Stack</h3>
+      <p class="card-text">I maintain a structured curriculum covering the full agentic stack &mdash; from tokens and attention up through orchestration, evaluation, security, and long-horizon planning. Writing an explanation is the fastest way to find the parts you only thought you understood.</p>
+    </div></div>
+  </div>
+</div>
+
+<!-- ============ CONTACT ============ -->
+<div class="container section" id="contact">
+  <div class="section-label">Contact Information</div>
+  <h2>Contact</h2>
+  <p class="section-intro">Happy to talk through any of the systems above &mdash; including the parts that didn&rsquo;t work.</p>
+  <div class="row cols-3">
+    <div class="contact-card"><span class="contact-label">Email</span><a href="mailto:ekambaranath23@gmail.com">ekambaranath23@gmail.com</a></div>
+    <div class="contact-card"><span class="contact-label">GitHub</span><a href="https://github.com/ekambaranath">github.com/ekambaranath</a></div>
+    <div class="contact-card"><span class="contact-label">LinkedIn</span><a href="https://linkedin.com/in/ekamtirunagiri">in/ekamtirunagiri</a></div>
+  </div>
+</div>
+
+<footer>
+  <div class="container foot-in">
+    <p>&copy; <span id="yr">2026</span> Ekambaranath Tirunagiri &mdash; Bengaluru, India</p>
+    <p>Static HTML. No tracking. No build step.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  /* ---- headshot: swap in the real photo as soon as one exists ---- */
+  (function(){
+    var fb = document.getElementById("photoFallback");
+    if (!fb) return;
+    var candidates = ["headshot.jpg","headshot.jpeg","headshot.png","headshot.webp"];
+    (function tryNext(i){
+      if (i >= candidates.length) return;          // keep the monogram
+      var probe = new Image();
+      probe.onload = function(){
+        var img = document.createElement("img");
+        img.src = candidates[i];
+        img.alt = "Ekambaranath Tirunagiri";
+        img.width = 150; img.height = 150;
+        fb.replaceWith(img);
+      };
+      probe.onerror = function(){ tryNext(i + 1); };
+      probe.src = candidates[i];
+    })(0);
+  })();
+
+  /* ---- in-page anchors: scroll with a fixed-header offset ---- */
+  (function(){
+    var NAV_OFFSET = 76;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.addEventListener("click", function(e){
+      var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      var id = a.getAttribute("href");
+      if (!id || id === "#") return;
+      var target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      var top = target.getBoundingClientRect().top + window.pageYOffset - NAV_OFFSET;
+      window.scrollTo({ top: top, behavior: reduce ? "auto" : "smooth" });
+      if (history.replaceState) history.replaceState(null, "", id);
+      target.setAttribute("tabindex","-1");
+      target.focus({ preventScroll: true });
+    });
+  })();
+
+  /* ---- mobile nav ---- */
+  var toggle  = document.getElementById("navToggle");
+  var links   = document.getElementById("navLinks");
+  var overlay = document.getElementById("navOverlay");
+  function closeNav(){ links.classList.remove("active"); overlay.classList.remove("active"); toggle.setAttribute("aria-expanded","false"); }
+  toggle.addEventListener("click", function(){
+    var open = links.classList.toggle("active");
+    overlay.classList.toggle("active", open);
+    toggle.setAttribute("aria-expanded", String(open));
+  });
+  overlay.addEventListener("click", closeNav);
+  links.addEventListener("click", function(e){ if (e.target.tagName === "A") closeNav(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeNav(); });
+
+  /* ---- portfolio filter + show more ---- */
+  var VISIBLE = 6;
+  var btns  = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
+  var items = Array.prototype.slice.call(document.querySelectorAll(".portfolio-item"));
+  var more  = document.getElementById("showMoreBtn");
+  var expanded = false;
+  var filter = "all";
+
+  function render(){
+    var shown = 0;
+    items.forEach(function(it){
+      var match = filter === "all" || it.dataset.cat.split(" ").indexOf(filter) !== -1;
+      it.classList.toggle("hidden", !match);
+      if (!match) { it.classList.remove("collapsed"); return; }
+      shown++;
+      it.classList.toggle("collapsed", !expanded && shown > VISIBLE);
+    });
+    if (shown > VISIBLE) {
+      more.parentElement.style.display = "flex";
+      more.textContent = expanded ? "Show Less" : "Show More";
+    } else {
+      more.parentElement.style.display = "none";
+    }
+  }
+
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){
+      btns.forEach(function(o){ o.classList.toggle("active", o === b); });
+      filter = b.dataset.filter; expanded = false; render();
+    });
+  });
+  more.addEventListener("click", function(){
+    expanded = !expanded; render();
+    if (!expanded) document.getElementById("portfolio").scrollIntoView({behavior:"smooth"});
+  });
+  render();
+
+  /* ---- tech stack accordion ---- */
+  Array.prototype.slice.call(document.querySelectorAll(".tech-skill-header")).forEach(function(h){
+    h.addEventListener("click", function(){
+      var body = h.nextElementSibling;
+      var icon = h.querySelector(".tech-skill-toggle");
+      var open = body.classList.toggle("expanded");
+      icon.classList.toggle("expanded", open);
+      h.setAttribute("aria-expanded", String(open));
+    });
+  });
+
+  /* ---- FAQ accordion ---- */
+  Array.prototype.slice.call(document.querySelectorAll(".faq-question")).forEach(function(q){
+    q.addEventListener("click", function(){ q.parentElement.classList.toggle("open"); });
+  });
+})();
+</script>
+</body>
+</html>
